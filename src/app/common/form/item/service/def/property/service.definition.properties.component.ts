@@ -121,12 +121,19 @@ export class ServiceDefinitionPropertiesComponent implements ControlValueAccesso
 
     modal.afterClose.subscribe(result => {
       if (result) {
-        this._value.set([]);
-
-        const sortedResult = Array.from(result).sort((a, b) => a.type.name.localeCompare(b.type.name));
-        for (let item of sortedResult) {
-          this.addMember(item);
+        // 合并本次选中到已有值，而不是整体替换 —— 否则每次添加都会丢先前已选的属性
+        const merged = new Map<string, PropertyDefinition>();
+        for (const item of this._value()) {
+          merged.set(item.type.name, item);
         }
+        const newItems = Array.from(result).sort((a, b) => a.type.name.localeCompare(b.type.name));
+        for (const item of newItems) {
+          merged.set(item.type.name, item);
+        }
+        this._value.set([...merged.values()]);
+        this.onChange(this._value());
+        this.onTouched();
+        this.changed.emit();
       }
     });
   }
