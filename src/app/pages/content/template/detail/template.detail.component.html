@@ -5,6 +5,12 @@
 
     <nz-page-header-content>
       <nz-descriptions [nzColumn]="3">
+        <nz-descriptions-item [nzTitle]="'设备类型' | translate" [nzSpan]="1">
+          @if (template(); as t) {
+            {{ t.type.name }}
+          }
+        </nz-descriptions-item>
+
         <nz-descriptions-item [nzTitle]="'型号' | translate" [nzSpan]="1">
           @if (template(); as t) {
             {{ t.type.model }}

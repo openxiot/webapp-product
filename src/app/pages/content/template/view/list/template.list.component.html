@@ -8,6 +8,7 @@
 >
   <thead>
     <tr>
+      <th>{{ '设备类型' | translate }}</th>
       <th>{{ '名称' | translate }}</th>
       <th>{{ '型号' | translate }}</th>
       <th>{{ '版本' | translate }}</th>
@@ -18,6 +19,7 @@
   <tbody>
     @for (t of table.data; track t.type.toString()) {
       <tr>
+        <td>{{ t.type.name }}</td>
         <td>{{ t.description.get(i18n.getCurrentLang()) }}</td>
         <td>{{ t.type.model }}</td>
         <td>{{ t.type.version }}</td>
