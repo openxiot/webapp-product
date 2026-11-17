@@ -1,5 +1,5 @@
 @if (updatable) {
-  <nz-cascader [nzOptions]="nzOptions()" [(ngModel)]="value"></nz-cascader>
+  <nz-cascader [nzOptions]="nzOptions()" [(ngModel)]="value" [ngModelOptions]="{standalone: true}"></nz-cascader>
 } @else {
   <nz-tag nzColor="green">{{ categoryLabel() }}</nz-tag>
   <nz-tag nzColor="blue">{{ nameLabel() }}</nz-tag>

@@ -160,7 +160,8 @@ export class CreateServiceComponent implements OnInit {
           this.services.set(this.definitions
             .filter(x => x.lifecycle === LifeCycle.RELEASED)
             .map(x => {
-              return new Service(this.option.iid, x.type, x.description, [], [], []);
+              const type = new ServiceType(this.instanceUrn('service', x.type));
+              return new Service(this.option.iid, type, x.description, [], [], []);
             }));
 
           this.loadingServices.set(false);
@@ -367,12 +368,22 @@ export class CreateServiceComponent implements OnInit {
     this.loadingServices.set(false);
   }
 
+  /**
+   * 将定义(模板)的类型 URN 实例化为带 组织/型号/版本 的实例 URN。
+   * 直接沿用定义的 type 会导致 URN 缺 org/model/version 段(版本显示 0、后端报 model is empty)。
+   */
+  private instanceUrn(kind: 'service' | 'property' | 'action' | 'event', type: ServiceType | PropertyType | ActionType | EventType): string {
+    const t = this.option.type;
+    return `urn:${type.ns}:${kind}:${type.name}:${type.shortUUID()}:${t.organization || 'org'}:${t.model || ''}:${t.version || 1}`;
+  }
+
   private toProperty(type: PropertyType): Property {
     const def = this.properties.get(type.name);
+    const instanceType = new PropertyType(this.instanceUrn('property', type));
     if (def) {
       return new Property(
         0,
-        type,
+        instanceType,
         def.description,
         def.format,
         def.access,
@@ -387,7 +398,7 @@ export class CreateServiceComponent implements OnInit {
 
       return new Property(
         0,
-        type,
+        instanceType,
         description,
         DataFormat.BOOL,
         Access.of(false, false, false),
@@ -399,10 +410,11 @@ export class CreateServiceComponent implements OnInit {
 
   private toAction(type: ActionType): Action {
     const def = this.actions.get(type.name);
+    const instanceType = new ActionType(this.instanceUrn('action', type));
     if (def) {
       return new Action(
         0,
-        type,
+        instanceType,
         def.description,
         [],
         []
@@ -415,7 +427,7 @@ export class CreateServiceComponent implements OnInit {
 
       return new Action(
         0,
-        type,
+        instanceType,
         description,
         [],
         []
@@ -425,10 +437,11 @@ export class CreateServiceComponent implements OnInit {
 
   private toEvent(type: EventType): Event {
     const def = this.events.get(type.name);
+    const instanceType = new EventType(this.instanceUrn('event', type));
     if (def) {
       return new Event(
         0,
-        type,
+        instanceType,
         def.description,
         []
       );
@@ -440,7 +453,7 @@ export class CreateServiceComponent implements OnInit {
 
       return new Event(
         0,
-        type,
+        instanceType,
         description,
         []
       );

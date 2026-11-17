@@ -1,5 +1,5 @@
 @if (updatable) {
-  <nz-radio-group [ngModel]="value" nzButtonStyle="solid" (ngModelChange)="onRadioChange($event)">
+  <nz-radio-group [ngModel]="value" [ngModelOptions]="{standalone: true}" nzButtonStyle="solid" (ngModelChange)="onRadioChange($event)">
     <label nz-radio-button [nzValue]="LifeCycle.DEVELOPMENT">{{ '开发中' | translate }}</label>
     <label nz-radio-button [nzValue]="LifeCycle.PREVIEW">{{ '预览' | translate }}</label>
     <label nz-radio-button [nzValue]="LifeCycle.RELEASED">{{ '上线' | translate }}</label>

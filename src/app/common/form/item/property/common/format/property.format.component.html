@@ -1,5 +1,5 @@
 @if (updatable) {
-  <nz-select [ngModel]="_value()" (ngModelChange)="onSelectionChange($event)">
+  <nz-select [ngModel]="_value()" [ngModelOptions]="{standalone: true}" (ngModelChange)="onSelectionChange($event)">
     @for (item of formats; track item) {
       <nz-option
         [nzValue]="item.type.name"

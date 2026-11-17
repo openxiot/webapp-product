@@ -1,5 +1,5 @@
 @if (updatable) {
-  <nz-select [(ngModel)]="value">
+  <nz-select [(ngModel)]="value" [ngModelOptions]="{standalone: true}">
     <nz-option nzValue="" [nzLabel]="'无' | translate"></nz-option>
     @for (unit of units; track unit) {
       <nz-option [nzValue]="unit.type.name" nzLabel="{{ unit.description.get(i18n.getCurrentLang()) || unit.type.name }}"></nz-option>

@@ -1,5 +1,5 @@
 @if (updatable) {
-  <nz-radio-group [ngModel]="value" nzButtonStyle="solid" (ngModelChange)="onRadioChange($event)">
+  <nz-radio-group [ngModel]="value" [ngModelOptions]="{standalone: true}" nzButtonStyle="solid" (ngModelChange)="onRadioChange($event)">
     <label nz-radio-button [nzValue]="ValueConstraintType.NONE">{{ '无' | translate }}</label>
     <label nz-radio-button [nzValue]="ValueConstraintType.RANGE">{{ '范围' | translate }}</label>
     <label nz-radio-button [nzValue]="ValueConstraintType.LIST">{{ '列表' | translate }}</label>

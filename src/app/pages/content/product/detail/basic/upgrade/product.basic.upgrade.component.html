@@ -1,21 +1,21 @@
 @if (updatable) {
   <div>
     <label nz-checkbox
-           [(ngModel)]="value.direct"
+           [(ngModel)]="value.direct" [ngModelOptions]="{standalone: true}"
            (nzCheckedChange)="notifyChange()"
     >
       {{ '直接升级' | translate }}
     </label>
 
     <label nz-checkbox
-           [(ngModel)]="value.gateway"
+           [(ngModel)]="value.gateway" [ngModelOptions]="{standalone: true}"
            (nzCheckedChange)="notifyChange()"
     >
       {{ '网关升级' | translate }}
     </label>
 
     <label nz-checkbox
-           [(ngModel)]="value.ble"
+           [(ngModel)]="value.ble" [ngModelOptions]="{standalone: true}"
            (nzCheckedChange)="notifyChange()"
     >
       {{ 'BLE升级' | translate }}

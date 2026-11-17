@@ -1,5 +1,5 @@
 <input
   nz-input
-  [(ngModel)]="value"
+  [(ngModel)]="value" [ngModelOptions]="{standalone: true}"
   [disabled]="!updatable"
 />

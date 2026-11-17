@@ -6,7 +6,7 @@
         <input
           type="text"
           nz-input
-          [ngModel]="item.value.get(i18n.getCurrentLang())"
+          [ngModel]="item.value.get(i18n.getCurrentLang())" [ngModelOptions]="{standalone: true}"
           [disabled]="! updatable"
           (ngModelChange)="onValueChanged($event, item)"
         />

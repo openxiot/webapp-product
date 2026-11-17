@@ -132,7 +132,8 @@ export class CreateActionComponent implements OnInit {
           this.actions.set(this.definitions
             .filter(x => x.lifecycle === LifeCycle.RELEASED)
             .map(x => {
-              return new Action(this.option.iid, x.type, x.description, [], []);
+              const type = new ActionType(this.instanceUrn(x.type));
+              return new Action(this.option.iid, type, x.description, [], []);
             }));
 
           this.initFormData();
@@ -145,6 +146,12 @@ export class CreateActionComponent implements OnInit {
           this.loading.set(false);
         }
       })
+  }
+
+  /** 将定义(模板)类型 URN 实例化为带 组织/型号/版本 的实例 URN，避免沿用模板类型(缺 org/model/version)。 */
+  private instanceUrn(type: ActionType): string {
+    const t = this.option.type;
+    return `urn:${type.ns}:action:${type.name}:${type.shortUUID()}:${t.organization || 'org'}:${t.model || ''}:${t.version || 1}`;
   }
 
   private loadProperties(): void {

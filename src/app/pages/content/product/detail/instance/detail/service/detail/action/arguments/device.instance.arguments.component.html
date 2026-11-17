@@ -5,15 +5,15 @@
       <nz-row [nzGutter]="[8, 8]">
         <div nz-col [nzSpan]="6">
           <nz-input-wrapper [nzAddonBefore]="arg.piid.toString()">
-            <input nz-input [ngModel]="getDescription(arg)" [disabled]="true"/>
+            <input nz-input [ngModel]="getDescription(arg)" [ngModelOptions]="{standalone: true}" [disabled]="true"/>
           </nz-input-wrapper>
         </div>
 
         <nz-col [nzSpan]="15">
           <nz-space nzDirection="horizontal">
-            <nz-input-number *nzSpaceItem [nzAddonBefore]="'最少' | translate" [nzAddonAfter]="'次' | translate" [(ngModel)]="arg.minRepeat" (ngModelChange)="onChanged()" [nzDisabled]="lifecycle !== LifeCycle.DEVELOPMENT"></nz-input-number>
+            <nz-input-number *nzSpaceItem [nzAddonBefore]="'最少' | translate" [nzAddonAfter]="'次' | translate" [(ngModel)]="arg.minRepeat" [ngModelOptions]="{standalone: true}" (ngModelChange)="onChanged()" [nzDisabled]="lifecycle !== LifeCycle.DEVELOPMENT"></nz-input-number>
 
-            <nz-input-number *nzSpaceItem [nzAddonBefore]="'最多' | translate" [nzAddonAfter]="'次' | translate" [(ngModel)]="arg.maxRepeat" (ngModelChange)="onChanged()" [nzDisabled]="lifecycle !== LifeCycle.DEVELOPMENT"></nz-input-number>
+            <nz-input-number *nzSpaceItem [nzAddonBefore]="'最多' | translate" [nzAddonAfter]="'次' | translate" [(ngModel)]="arg.maxRepeat" [ngModelOptions]="{standalone: true}" (ngModelChange)="onChanged()" [nzDisabled]="lifecycle !== LifeCycle.DEVELOPMENT"></nz-input-number>
           </nz-space>
         </nz-col>
 

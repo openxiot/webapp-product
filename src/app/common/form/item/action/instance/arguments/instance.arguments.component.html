@@ -10,9 +10,9 @@
 
         <nz-col [nzSpan]="15">
           <nz-space nzDirection="horizontal">
-            <nz-input-number *nzSpaceItem [nzAddonBefore]="'最少' | translate" [nzAddonAfter]="'次' | translate" [(ngModel)]="arg.minRepeat" (ngModelChange)="onChanged()" [nzDisabled]="lifecycle !== LifeCycle.DEVELOPMENT"></nz-input-number>
+            <nz-input-number *nzSpaceItem [nzAddonBefore]="'最少' | translate" [nzAddonAfter]="'次' | translate" [(ngModel)]="arg.minRepeat" [ngModelOptions]="{standalone: true}" (ngModelChange)="onChanged()" [nzDisabled]="lifecycle !== LifeCycle.DEVELOPMENT"></nz-input-number>
 
-            <nz-input-number *nzSpaceItem [nzAddonBefore]="'最多' | translate" [nzAddonAfter]="'次' | translate" [(ngModel)]="arg.maxRepeat" (ngModelChange)="onChanged()" [nzDisabled]="lifecycle !== LifeCycle.DEVELOPMENT"></nz-input-number>
+            <nz-input-number *nzSpaceItem [nzAddonBefore]="'最多' | translate" [nzAddonAfter]="'次' | translate" [(ngModel)]="arg.maxRepeat" [ngModelOptions]="{standalone: true}" (ngModelChange)="onChanged()" [nzDisabled]="lifecycle !== LifeCycle.DEVELOPMENT"></nz-input-number>
           </nz-space>
         </nz-col>
 

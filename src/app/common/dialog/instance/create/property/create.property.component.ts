@@ -184,6 +184,12 @@ export class CreatePropertyComponent implements OnInit {
       })
   }
 
+  /** 将定义(模板)类型 URN 实例化为带 组织/型号/版本 的实例 URN，避免沿用模板类型(缺 org/model/version)。 */
+  private instanceUrn(type: PropertyType): string {
+    const t = this.option.type;
+    return `urn:${type.ns}:property:${type.name}:${type.shortUUID()}:${t.organization || 'org'}:${t.model || ''}:${t.version || 1}`;
+  }
+
   private loadProperties(): void {
     this.loading.set(true);
     this.main.getPropertyDefinitions(this.option.type.ns)
@@ -194,9 +200,10 @@ export class CreatePropertyComponent implements OnInit {
           this.properties.set(data
             .filter(x => x.lifecycle === LifeCycle.RELEASED)
             .map(x => {
+              const type = new PropertyType(this.instanceUrn(x.type));
               return new Property(
                 this.option.iid,
-                x.type,
+                type,
                 x.description,
                 x.format,
                 x.access,

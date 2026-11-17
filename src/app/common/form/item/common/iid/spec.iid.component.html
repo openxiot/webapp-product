@@ -1,5 +1,5 @@
 <nz-input-number
-  [(ngModel)]="value"
+  [(ngModel)]="value" [ngModelOptions]="{standalone: true}"
   [nzMin]="IID_MIN"
   [nzMax]="IID_MAX"
   [nzStep]="1"

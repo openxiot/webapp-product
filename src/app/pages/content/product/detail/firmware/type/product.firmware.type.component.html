@@ -8,7 +8,7 @@
     }
   }
 } @else {
-  <nz-radio-group [(ngModel)]="value" nzButtonStyle="solid">
+  <nz-radio-group [(ngModel)]="value" [ngModelOptions]="{standalone: true}" nzButtonStyle="solid">
     <label nz-radio-button nzValue="simple">{{ '简单固件' | translate }}</label>
 <!--    <label nz-radio-button nzValue="complex">复合固件</label>-->
   </nz-radio-group>

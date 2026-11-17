@@ -130,7 +130,8 @@ export class CreateEventComponent implements OnInit {
           this.events.set(this.definitions
             .filter(x => x.lifecycle === LifeCycle.RELEASED)
             .map(x => {
-              return new Event(this.option.iid, x.type, x.description, []);
+              const type = new EventType(this.instanceUrn(x.type));
+              return new Event(this.option.iid, type, x.description, []);
             }));
 
           this.initFormData();
@@ -143,6 +144,11 @@ export class CreateEventComponent implements OnInit {
           this.loading.set(false);
         }
       })
+  }
+
+  private instanceUrn(type: EventType): string {
+    const t = this.option.type;
+    return `urn:${type.ns}:event:${type.name}:${type.shortUUID()}:${t.organization || 'org'}:${t.model || ''}:${t.version || 1}`;
   }
 
   private loadProperties(): void {
