@@ -13,45 +13,46 @@
 
   <div style="padding: 20px 20px">
     <nz-card nzBorderless nzSize="small">
-      <form nz-form [formGroup]="form"  (ngSubmit)="submitForm()">
+      <form nz-form [formGroup]="form" (ngSubmit)="submitForm()">
         <nz-form-item>
           <nz-form-label [nzSpan]="4" nzRequired nzFor="code">{{ '代码' | translate }}</nz-form-label>
-          <nz-form-control [nzSpan]="10" [nzErrorTip]="codeErrorTip">
+          <nz-form-control [nzSpan]="14" [nzErrorTip]="codeErrorTip">
             <spec-code formControlName="code" [updatable]="true"></spec-code>
           </nz-form-control>
         </nz-form-item>
 
         <nz-form-item>
           <nz-form-label [nzSpan]="4" nzRequired nzFor="uuid">UUID</nz-form-label>
-          <nz-form-control [nzSpan]="10" [nzErrorTip]="'请输入UUID' | translate">
+          <nz-form-control [nzSpan]="14" [nzErrorTip]="'请输入UUID' | translate">
             <uuid formControlName="uuid"/>
           </nz-form-control>
         </nz-form-item>
 
         <nz-form-item>
           <nz-form-label [nzSpan]="4" nzRequired nzFor="model">{{ '描述' | translate }}</nz-form-label>
-          <nz-form-control [nzSpan]="10" [nzErrorTip]="'描述' | translate">
+          <nz-form-control [nzSpan]="14" [nzErrorTip]="'描述' | translate">
             <description formControlName="description"/>
           </nz-form-control>
         </nz-form-item>
 
         <nz-form-item>
           <nz-form-label [nzSpan]="4" nzRequired>{{ '参数' | translate }}</nz-form-label>
-          <nz-form-control [nzSpan]="10">
-          <definition-arguments formControlName="arguments" [properties]="properties()"></definition-arguments>
+          <nz-form-control [nzSpan]="14">
+            <definition-arguments formControlName="arguments" [properties]="properties()"></definition-arguments>
           </nz-form-control>
         </nz-form-item>
 
         <nz-form-item>
           <nz-form-label [nzSpan]="4" nzRequired nzFor="lifecycle">{{ '状态' | translate }}</nz-form-label>
-          <nz-form-control [nzSpan]="10" [nzErrorTip]="'状态' | translate">
+          <nz-form-control [nzSpan]="14" [nzErrorTip]="'状态' | translate">
             <lifecycle formControlName="lifecycle" [updatable]="true"/>
           </nz-form-control>
         </nz-form-item>
 
         <nz-form-item>
           <nz-form-control [nzSpan]="4" [nzOffset]="4">
-            <button nz-button nzType="primary" [disabled]="form.invalid || !form.dirty">{{ '提交' | translate }}</button>
+            <button nz-button nzType="primary" [disabled]="form.invalid || !form.dirty">{{ '提交' | translate }}
+            </button>
           </nz-form-control>
         </nz-form-item>
       </form>
