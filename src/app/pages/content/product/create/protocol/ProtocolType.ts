@@ -13,6 +13,12 @@ export function ProtocolToArray(protocol: string): string[] {
     case 'ethernet+ble':
       return ['Directly', 'ethernet+ble'];
 
+    case '4g':
+      return ['Directly', '4g'];
+
+    case '4g+ble':
+      return ['Directly', '4g+ble'];
+
     case 'btmesh':
       return ['Non-Directly', 'btmesh'];
 
@@ -30,6 +36,9 @@ export function ProtocolToArray(protocol: string): string[] {
 
     case 'lora':
       return ['Non-Directly', 'lora'];
+
+    case 'other':
+      return ['Non-Directly', 'other'];
 
     default:
       return ['', ''];
