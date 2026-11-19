@@ -21,7 +21,6 @@ import {NzSpaceModule} from 'ng-zorro-antd/space';
 import {NzTagModule} from 'ng-zorro-antd/tag';
 import {ProductControllerComponent} from './controller/product.controller.component';
 import {ProductInstanceComponent} from './instance/product.instance.component';
-import {ProductVisibilityComponent} from './visibility/product.visibility.component';
 import {Location} from '@angular/common';
 import {TranslatePipe} from '@ngx-translate/core';
 import {BreadcrumbTranslateDirective} from '../../../../common/component/breadcrumb/breadcrumb-translate.directive';
@@ -51,7 +50,6 @@ import {MainI18nService} from '../../../../service/i18n.service';
     NzTagModule,
     ProductInstanceComponent,
     ProductControllerComponent,
-    ProductVisibilityComponent,
     TranslatePipe,
     BreadcrumbTranslateDirective,
   ],
