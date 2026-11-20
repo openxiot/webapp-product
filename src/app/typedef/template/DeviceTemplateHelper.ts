@@ -60,7 +60,8 @@ export class DeviceTemplateHelper {
       const property = this.properties.get(type.name);
       if (property) {
         if (helper.addProperty(iid, property, true, version)) {
-          iid++;
+          // 组合属性会顺带新增成员属性，续用 helper 的 max+1，避免与成员 piid 撞车。
+          iid = helper.nextPropertyIID();
         } else {
           console.error('addProperty failed');
         }
@@ -73,7 +74,7 @@ export class DeviceTemplateHelper {
       const property = this.properties.get(type.name);
       if (property) {
         if (helper.addProperty(iid, property, false, version)) {
-          iid++;
+          iid = helper.nextPropertyIID();
         } else {
           console.error('addProperty failed');
         }

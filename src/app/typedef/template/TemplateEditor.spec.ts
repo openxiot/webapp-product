@@ -7,12 +7,14 @@ import {
   ArgumentDefinition,
   DataFormat,
   DeviceTemplate,
+  DeviceTemplateCodec,
   DeviceType,
   EventDefinition,
   EventTemplate,
   EventType,
   LifeCycle,
   PropertyDefinition,
+  PropertyDefinitionCodec,
   PropertyTemplate,
   PropertyType,
   ServiceDefinition,
@@ -63,6 +65,13 @@ function propDef(name: string, format: DataFormat = DataFormat.FLOAT): PropertyD
   const def = new PropertyDefinition(ptDef(name), new Map([['zh-CN', name]]));
   def.format = format;
   def.access = Access.of(true, true, true);
+  return def;
+}
+
+/** 组合属性定义：format=COMBINATION，members 为成员属性的类型 URN。 */
+function combinationDef(name: string, members: string[]): PropertyDefinition {
+  const def = propDef(name, DataFormat.COMBINATION);
+  def.members = members.map(m => ptDef(m));
   return def;
 }
 
@@ -410,7 +419,7 @@ describe('TemplateEditor（纯不可变层）', () => {
     it('addProperties 只动 S1 克隆：新增属性 iid 递增，原 S1/原 device 不被改', () => {
       const {device, p1, p2} = makeDevice();
       const defs = [propDef('co2', DataFormat.UINT8)];
-      const result = addProperties(device, {kind: 'addProperties', serviceIid: 1, defs, version: 1});
+      const result = addProperties(device, {kind: 'addProperties', serviceIid: 1, defs, version: 1, properties: new Map()});
       expect(result).not.toBe(device);
       const newS1 = result.services.get(1)!;
       const added = newS1.properties.get(31)!;
@@ -429,7 +438,7 @@ describe('TemplateEditor（纯不可变层）', () => {
 
     it('addProperties 目标服务缺失 → no-op', () => {
       const {device} = makeDevice();
-      expect(addProperties(device, {kind: 'addProperties', serviceIid: 99, defs: [], version: 1})).toBe(device);
+      expect(addProperties(device, {kind: 'addProperties', serviceIid: 99, defs: [], version: 1, properties: new Map()})).toBe(device);
     });
 
     it('addActions：in/out 参数正确解析到已有属性（验证 helper 的 out 修复），原 device 不被改', () => {
@@ -465,6 +474,130 @@ describe('TemplateEditor（纯不可变层）', () => {
       const piid = [...added.in.values()][0].piid;
       expect(piid).toBe(31); // 属性 iid 递增到 31，参数指向它
       expect(newS1.properties.get(31)!.type.name).toBe('speed');
+    });
+
+    it('addProperties 组合属性：成员已存在则复用其 piid，缺失则按定义目录补加成员属性', () => {
+      const {device, p2} = makeDevice();
+      // temperature 已在 S1(piid 20) → 复用；speed 不在 service 内 → 从定义目录补加
+      const defs = [combinationDef('coord2', ['temperature', 'speed'])];
+      const result = addProperties(device, {kind: 'addProperties', serviceIid: 1, defs, version: 1,
+        properties: new Map([['speed', propDef('speed', DataFormat.UINT16)]])});
+
+      const newS1 = result.services.get(1)!;
+      const combination = newS1.properties.get(31)!;
+      expect(combination.type.name).toBe('coord2');
+      expect(combination.format).toBe(DataFormat.COMBINATION);
+      // 成员 1 复用既有 temperature(20)，成员 2 补加 speed(32)
+      expect(combination.members).toEqual([20, 32]);
+      expect(newS1.properties.get(20)).toBe(p2); // 复用而非复制
+      expect(newS1.properties.size).toBe(5);
+      const speed = newS1.properties.get(32)!;
+      expect(speed.type.name).toBe('speed');
+      expect(speed.format).toBe(DataFormat.UINT16);
+      expect(speed.required).toBe(true);
+
+      // 原 device 未被改
+      expect(device.services.get(1)!.properties.has(31)).toBe(false);
+      expect(device.services.get(1)!.properties.has(32)).toBe(false);
+    });
+
+    it('addProperties 组合属性：成员全部已存在时不新增属性', () => {
+      const {device} = makeDevice();
+      const defs = [combinationDef('coord4', ['humidity', 'temperature'])];
+      const result = addProperties(device, {kind: 'addProperties', serviceIid: 1, defs, version: 1, properties: new Map()});
+
+      const newS1 = result.services.get(1)!;
+      expect(newS1.properties.get(31)!.members).toEqual([10, 20]);
+      expect(newS1.properties.size).toBe(4); // 仅新增组合属性本身
+    });
+
+    it('addProperties 组合属性：成员定义目录缺失 → 仍补加默认成员属性并保持 members 非空', () => {
+      const {device} = makeDevice();
+      const defs = [combinationDef('coord5', ['alarm'])];
+      const result = addProperties(device, {kind: 'addProperties', serviceIid: 1, defs, version: 1, properties: new Map()});
+
+      const newS1 = result.services.get(1)!;
+      expect(newS1.properties.get(31)!.members).toEqual([32]);
+      expect(newS1.properties.get(32)!.type.name).toBe('alarm');
+    });
+
+    it('addProperties 组合属性后继续添加的属性 iid 不与成员 piid 撞车', () => {
+      const {device} = makeDevice();
+      // 组合 31 → 成员 speed 32 → 后续 co2 应顺延到 33
+      const defs = [combinationDef('coord2', ['speed']), propDef('co2', DataFormat.UINT8)];
+      const result = addProperties(device, {kind: 'addProperties', serviceIid: 1, defs, version: 1,
+        properties: new Map([['speed', propDef('speed', DataFormat.UINT16)]])});
+
+      const newS1 = result.services.get(1)!;
+      expect(newS1.properties.get(31)!.members).toEqual([32]);
+      expect(newS1.properties.get(32)!.type.name).toBe('speed');
+      expect(newS1.properties.get(33)!.type.name).toBe('co2');
+      expect(newS1.properties.has(34)).toBe(false);
+    });
+
+    it('addService：requiredProperties 含组合属性时，成员属性一并补进新服务', () => {
+      const device = emptyDevice();
+      const def = new ServiceDefinition(stDef('lights'), new Map([['zh-CN', '灯']]),
+        [ptDef('coord')], [], [], [], [], []);
+
+      const coordDef = combinationDef('coord', ['humidity', 'temperature']);
+      const props = new Map([
+        ['coord', coordDef],
+        ['humidity', propDef('humidity', DataFormat.FLOAT)],
+        ['temperature', propDef('temperature', DataFormat.FLOAT)],
+      ]);
+
+      const result = addService(device, {kind: 'addService', defs: [def], version: 1,
+        properties: props, actions: new Map(), events: new Map()});
+
+      const svc = result.services.get(2)!;
+      expect(svc.properties.size).toBe(3);
+      const coord = svc.properties.get(1)!;
+      expect(coord.type.name).toBe('coord');
+      expect(coord.members).toEqual([2, 3]);
+      expect(svc.properties.get(2)!.type.name).toBe('humidity');
+      expect(svc.properties.get(3)!.type.name).toBe('temperature');
+      expect(svc.properties.get(2)!.required).toBe(true);
+      expect(svc.properties.get(3)!.required).toBe(true);
+    });
+
+    it('addService：服务端 JSON 解码的组合定义导入后 members 为成员 piid，且编码/解码往返不丢', () => {
+      const device = emptyDevice();
+
+      // 完全模拟服务端返回的定义 JSON：members 是成员属性 URN 字符串。
+      const propJson = (name: string, extra: any) => ({
+        type: `urn:test:property:${name}:00000000`,
+        description: {'zh-CN': name},
+        format: 'float',
+        access: ['read', 'write', 'notify'],
+        ...extra,
+      });
+      const coordDef = PropertyDefinitionCodec.decode(propJson('coord', {
+        format: 'combination',
+        members: ['urn:test:property:humidity:00000000', 'urn:test:property:temperature:00000000'],
+      }));
+      const humDef = PropertyDefinitionCodec.decode(propJson('humidity', {}));
+      const tempDef = PropertyDefinitionCodec.decode(propJson('temperature', {}));
+
+      const svcDef = new ServiceDefinition(stDef('lights'), new Map([['zh-CN', '灯']]),
+        [coordDef.type], [], [], [], [], []);
+      const result = addService(device, {kind: 'addService', defs: [svcDef], version: 1,
+        properties: new Map([[coordDef.type.name, coordDef], [humDef.type.name, humDef], [tempDef.type.name, tempDef]]),
+        actions: new Map(), events: new Map()});
+
+      const svc = result.services.get(2)!;
+      const coord = svc.properties.get(1)!;
+      expect(coord.members).toEqual([2, 3]);
+      expect(svc.properties.get(2)!.type.name).toBe('humidity');
+      expect(svc.properties.get(3)!.type.name).toBe('temperature');
+
+      // 保存/读取走 DeviceTemplateCodec：members 必须以数字 piid 写进 payload，并能读回。
+      const encoded = DeviceTemplateCodec.encode(result);
+      const encodedCoord = encoded.services[0].properties.find((p: any) => p.iid === 1);
+      expect(encodedCoord.members).toEqual([2, 3]);
+
+      const decoded = DeviceTemplateCodec.decode(encoded);
+      expect(decoded.services.get(2)!.properties.get(1)!.members).toEqual([2, 3]);
     });
 
     it('addService：走 DeviceTemplateHelper 加服务，requiredEvents 在前 / optionalEvents 在后（验证 helper 修复）', () => {

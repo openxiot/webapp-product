@@ -91,7 +91,8 @@ export type TemplateOp =
   | { kind: 'removeService'; serviceIid: number }
   | { kind: 'updateService'; serviceIid: number; patch: ServicePatch }
 
-  | { kind: 'addProperties'; serviceIid: number; defs: PropertyDefinition[]; version: number }
+  | { kind: 'addProperties'; serviceIid: number; defs: PropertyDefinition[]; version: number;
+      properties: Map<string, PropertyDefinition> }
   | { kind: 'addActions'; serviceIid: number; defs: ActionDefinition[];
       properties: Map<string, PropertyDefinition>; version: number }
   | { kind: 'addEvents'; serviceIid: number; defs: EventDefinition[];
@@ -471,7 +472,8 @@ function addToService(device: DeviceTemplate, serviceIid: number, run: (s: Servi
 
 export function addProperties(device: DeviceTemplate, op: Extract<TemplateOp, {kind: 'addProperties'}>): DeviceTemplate {
   return addToService(device, op.serviceIid, (s) => {
-    new ServiceTemplateHelper(s).addPropertyDefinitions(op.defs, op.version);
+    // 组合属性的成员可能引自 service 外的属性定义，需把定义目录一并传入 helper。
+    new ServiceTemplateHelper(s, op.properties).addPropertyDefinitions(op.defs, op.version);
   });
 }
 

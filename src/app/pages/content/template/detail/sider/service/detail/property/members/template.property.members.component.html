@@ -1,0 +1,48 @@
+<nz-row [nzGutter]="[8, 8]">
+  @for (id of value; track id) {
+    <nz-col [nzSpan]="24">
+      <div class="member-row">
+        <div class="member-info">
+          <nz-tag>{{ getPropertyName(id) }}</nz-tag>
+          <span class="member-iid">(ID: {{ id }})</span>
+        </div>
+
+        @if (updatable) {
+          <div class="member-actions">
+            <button
+              type="button"
+              nz-button
+              nzType="text"
+              nzDanger
+              nz-tooltip="删除成员"
+              (click)="removeMember(id)"
+              [disabled]="isDisabled"
+            >
+              <span nz-icon nzType="delete" nzTheme="outline"></span>
+            </button>
+          </div>
+        }
+      </div>
+    </nz-col>
+  } @empty {
+    <nz-col [nzSpan]="24">
+      <span class="member-empty">{{ '暂无成员' | translate }}</span>
+    </nz-col>
+  }
+
+  @if (updatable) {
+    <nz-col [nzSpan]="24">
+      <button
+        type="button"
+        nz-button
+        nzType="dashed"
+        nzBlock
+        (click)="addMemberItem()"
+        [disabled]="isDisabled"
+      >
+        <span nz-icon nzType="plus"></span>
+        {{ '添加成员' | translate }}
+      </button>
+    </nz-col>
+  }
+</nz-row>

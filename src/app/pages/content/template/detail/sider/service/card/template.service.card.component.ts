@@ -171,10 +171,12 @@ export class TemplateServiceCardComponent implements OnInit {
 
     modal.afterClose.subscribe(result => {
       if (result && result.length > 0) {
+        // 组合属性的成员可能引自 service 外的属性定义，需把属性定义 map 一并传 reducer。
         this.op.emit({
           kind: 'addProperties',
           serviceIid: this.service().iid,
           defs: result,
+          properties: new Map(this.properties.map(item => [item.type.name, item])),
           version: this.service().type.version || 1,
         });
       }

@@ -23,14 +23,9 @@ export class ServiceTemplateHelper {
   }
 
   public addPropertyDefinitions(defs: PropertyDefinition[], version: number) {
-    let iid = this.getMaxPropertyIID() + 1;
-
+    // 每次重新取 max + 1：组合属性会顺带新增成员属性，固定递增的计数器会与成员 piid 撞车。
     for (let def of defs) {
-      if (this.addProperty(iid, def, true, version)) {
-        iid++;
-      } else {
-        console.error('addProperty failed');
-      }
+      this.addProperty(this.getMaxPropertyIID() + 1, def, true, version);
     }
   }
 
@@ -65,9 +60,6 @@ export class ServiceTemplateHelper {
     const description = def.description;
     const source: string = ''; //  todo：这TM个是啥？
 
-    // todo: 组合属性待完成
-
-    // members: Array<number> | undefined, required: boolean, source: string
     const property = new PropertyTemplate(
       iid,
       t,
@@ -81,9 +73,43 @@ export class ServiceTemplateHelper {
       source,
     );
 
+    // 先落库再解析成员：成员 piid 取 max+1，组合属性自己已占住 iid，不会被成员覆盖。
     this.service.properties.set(iid, property);
 
+    // 组合属性：保证成员属性都在本 service 中，members 记录成员的实际 piid。
+    if (def.members && def.members.length > 0) {
+      const members: number[] = [];
+      for (const member of def.members) {
+        members.push(this.resolveMember(member, version));
+      }
+      property.members = members;
+    }
+
     return true;
+  }
+
+  /**
+   * 保证组合属性的成员在 service 中存在：
+   *  - 已有同名属性（按 type.name 匹配）→ 复用其 piid；
+   *  - 没有 → 用定义目录里的成员定义新增一条（目录缺失时退化为仅含 type 的默认定义并告警）；
+   *  - 成员本身也是组合属性时递归补充它自己的成员。
+   */
+  private resolveMember(member: PropertyType, version: number): number {
+    const found = this.findProperty(member);
+    if (found) {
+      return found.iid;
+    }
+
+    let def = this.properties.get(member.name);
+    if (!def) {
+      console.error('member property definition not found: ' + member.toString());
+      def = new PropertyDefinition(member, new Map<string, string>());
+    }
+
+    // 成员属性自身先以 max+1 落库，再递归解析其成员（自引用会命中 findProperty 而终止）。
+    const memberIid = this.getMaxPropertyIID() + 1;
+    this.addProperty(memberIid, def, true, version);
+    return memberIid;
   }
 
   private findProperty(type: PropertyType): PropertyTemplate | undefined {
@@ -191,6 +217,11 @@ export class ServiceTemplateHelper {
     this.service.events.set(iid, event);
 
     return true;
+  }
+
+  /** 下一个可用的属性 piid（组合属性会顺带新增成员，外部递增计数器需以此为续点）。 */
+  public nextPropertyIID(): number {
+    return this.getMaxPropertyIID() + 1;
   }
 
   private getMaxPropertyIID() {

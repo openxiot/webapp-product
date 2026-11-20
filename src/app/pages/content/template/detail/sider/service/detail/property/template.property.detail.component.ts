@@ -13,7 +13,6 @@ import {NzSpaceModule} from 'ng-zorro-antd/space';
 import {NzModalService} from 'ng-zorro-antd/modal';
 
 import {
-  FormArray,
   FormControl,
   FormGroup,
   FormsModule,
@@ -30,8 +29,10 @@ import {NzCheckboxModule} from 'ng-zorro-antd/checkbox';
 import {NzRadioModule} from 'ng-zorro-antd/radio';
 import {NzButtonModule} from 'ng-zorro-antd/button';
 import {NzIconModule} from 'ng-zorro-antd/icon';
-import {Member} from './member/Member';
 import {TranslatePipe} from '@ngx-translate/core';
+import {
+  TemplatePropertyMembersComponent
+} from './members/template.property.members.component';
 import {SpecCodeComponent} from '../../../../../../../../common/form/item/common/code/spec.code.component';
 import {
   DescriptionComponent
@@ -90,7 +91,8 @@ import {PropertyPatch, TemplateOp} from '../../../../../../../../typedef/templat
     PropertyRangeComponent,
     PropertyListComponent,
     SpecIidComponent,
-    SpecRequiredComponent
+    SpecRequiredComponent,
+    TemplatePropertyMembersComponent
   ],
   providers: [
     NzModalService
@@ -121,9 +123,8 @@ export class TemplatePropertyDetailComponent implements OnInit {
     range: FormControl<RangeValue>,
     list: FormControl<ValueItem[]>,
     hasDefaultValue: FormControl<boolean>,
-    members: FormArray<FormGroup<{
-      member: FormControl<Member>,
-    }>>,
+    /** 组合属性成员：成员属性的 piid 数组（即 PropertyTemplate.members）。 */
+    members: FormControl<number[]>,
   }>;
 
   combinationValue: boolean = false;
@@ -163,11 +164,7 @@ export class TemplatePropertyDetailComponent implements OnInit {
       range: this.fb.control(new RangeValue()),
       list: this.fb.control<ValueItem[]>([]),
       hasDefaultValue: this.fb.control(false),
-      members: this.fb.array<
-        FormGroup<{
-          member: FormControl<Member>,
-        }>
-      >([]),
+      members: this.fb.control<number[]>([]),
     });
 
     effect(() => {
@@ -260,23 +257,9 @@ export class TemplatePropertyDetailComponent implements OnInit {
         break;
     }
 
-    console.log('init combinationValue');
-
     this.combinationValue = p.format === DataFormat.COMBINATION;
-    if (this.combinationValue) {
-      console.log('init combinationValue');
-
-      // let members: PropertyDefinition[] = [];
-      // for (let member of this.property.members) {
-      //   const x = this.propertyMap.get(member.name);
-      //   if (x) {
-      //     members.push(x);
-      //   }
-      // }
-      //
-      // this.form.controls.members.setValue(members);
-      console.log('init combinationValue ok');
-    }
+    // 组合属性成员在模板里存的就是成员属性的 piid（不是 URN），直接回填。
+    this.form.controls.members.setValue(this.combinationValue ? [...(p.members ?? [])] : []);
 
     // if (p.formatNumber()) {
     //   this.form.controls.unit.setValue(p.unit || '');
@@ -387,8 +370,13 @@ export class TemplatePropertyDetailComponent implements OnInit {
 
   protected onFormatChanged() {
     const format = this.form.controls.format.value;
+    const wasCombination = this.combinationValue;
     this.constrainable = this.getConstrainable(format);
     this.combinationValue = format === DataFormat.COMBINATION;
+    // 不再是组合格式时成员失效：清空本地成员并随 patch 落库，避免残留悬空 members。
+    if (wasCombination && !this.combinationValue) {
+      this.form.controls.members.setValue([]);
+    }
     // 格式一变，旧 format 的 ValueRange/ValueList 就失效，需按新格式重序列化约束。
     // 若新格式不可约束（bool/string/hex/combination/...），约束模式一并清掉——既符合
     // 「旧约束随格式失效」，也避免用不可约束格式重建 ValueRange/ValueList（构造器会抛错）。
@@ -398,6 +386,7 @@ export class TemplatePropertyDetailComponent implements OnInit {
     this.emitPropertyPatch({
       format: DataFormatFromString(format),
       constraintValue: this.serializeConstraint(),
+      ...(wasCombination && !this.combinationValue ? {members: []} : {}),
     });
   }
 
@@ -416,6 +405,11 @@ export class TemplatePropertyDetailComponent implements OnInit {
       return;
     }
     this.emitPropertyPatch({constraintValue: this.serializeConstraint()});
+  }
+
+  protected onMembersChanged() {
+    // 发新数组：reducer 侧 cloneProperty 直接持有它，不能与 FormControl 的数组共享引用。
+    this.emitPropertyPatch({members: [...this.form.controls.members.value]});
   }
 
   private getConstrainable(format: string): boolean {
