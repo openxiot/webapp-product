@@ -56,7 +56,7 @@
             </td>
             <td>
               @if (p.members.length > 0) {
-                @for (member of p.members; track member.value) {
+                @for (member of p.members; track member.toString()) {
                   <nz-tag>{{ getPropertyDescription(member) }}</nz-tag>
                 }
               }
