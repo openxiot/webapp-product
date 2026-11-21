@@ -43,6 +43,7 @@ import {TranslatePipe} from '@ngx-translate/core';
 import {MainI18nService} from '../../../../../service/i18n.service';
 import {ServiceOption} from './ServiceOption';
 import {DescriptionComponent} from '../../../../form/item/common/description/description.component';
+import {ServiceInstanceBinder} from '../../../../../typedef/instance/ServiceInstanceBinder';
 
 @Component({
   selector: 'create-service',
@@ -233,7 +234,6 @@ export class CreateServiceComponent implements OnInit {
 
     // --------------------------------------------------------
     // 构造属性列表
-    // todo: 组合属性还需要完善
     // --------------------------------------------------------
 
     let piid = 1;
@@ -252,15 +252,30 @@ export class CreateServiceComponent implements OnInit {
       }
     }
 
+    // 方法/事件参数依赖的属性补齐：服务定义里引用、但上面没选进来的属性，
+    // 按定义目录自动加入 service（不可读、不可写），并把参数绑到其 piid 上。
+    const binder = new ServiceInstanceBinder(
+      this.selected,
+      this.properties,
+      this.actions,
+      this.events,
+      type => new PropertyType(this.instanceUrn('property', type)),
+      this.i18n.getCurrentLang(),
+      piid,
+    );
+
+    // 已选的组合属性补成员：定义 members 里的成员缺失时一并补加。
+    binder.fillCombinationMembers();
+
     // --------------------------------------------------------
     // 构造方法列表
-    // todo: 参数还需要完善
     // --------------------------------------------------------
 
     let aiid = 1;
 
     for (let action of this.form.controls.requiredActions.value) {
       action.iid = aiid;
+      binder.bindAction(action);
       this.selected.actions.set(action.iid, action);
       aiid ++;
     }
@@ -268,6 +283,7 @@ export class CreateServiceComponent implements OnInit {
     for (let action of this.form.controls.optionalActions.value) {
       if (action.type._checked) {
         action.iid = aiid;
+        binder.bindAction(action);
         this.selected.actions.set(action.iid, action);
         aiid ++;
       }
@@ -275,13 +291,13 @@ export class CreateServiceComponent implements OnInit {
 
     // --------------------------------------------------------
     // 构造事件列表
-    // todo: 参数还需要完善
     // --------------------------------------------------------
 
     let eiid = 1;
 
     for (let event of this.form.controls.requiredEvents.value) {
       event.iid = eiid;
+      binder.bindEvent(event);
       this.selected.events.set(event.iid, event);
       eiid ++;
     }
@@ -289,6 +305,7 @@ export class CreateServiceComponent implements OnInit {
     for (let event of this.form.controls.optionalEvents.value) {
       if (event.type._checked) {
         event.iid = eiid;
+        binder.bindEvent(event);
         this.selected.events.set(event.iid, event);
         eiid ++;
       }
