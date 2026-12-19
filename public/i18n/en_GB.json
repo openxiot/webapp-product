@@ -393,5 +393,22 @@
   "是否必选": "Required",
   "产品别名": "Product Alias",
   "可添加": "Addable",
-  "不可添加": "Not addable"
+  "不可添加": "Not addable",
+  "Token管理": "Token Management",
+  "新建Token": "New Token",
+  "编辑Token": "Edit Token",
+  "Token名称": "Token Name",
+  "过期时间": "Expire Time",
+  "永不过期": "Never Expires",
+  "最近使用": "Last Used",
+  "复制": "Copy",
+  "已复制": "Copied",
+  "您真的要删除这个Token吗？": "Are you sure you want to delete this token?",
+  "使用说明": "Usage",
+  "固件组": "Firmware Group",
+  "创建人": "Creator",
+  "请输入Token名称": "Please enter token name",
+  "请选择固件组": "Please select firmware group",
+  "过期时间必须晚于当前时间": "Expire time must be later than now",
+  "将Token配置到GitHub仓库secret（如FIRMWARE_UPLOAD_TOKEN），打tag构建时自动上传。": "Configure the token as a GitHub repository secret (e.g. FIRMWARE_UPLOAD_TOKEN) to auto-upload on tag builds."
 }

@@ -36,6 +36,8 @@ import {NzDividerModule} from 'ng-zorro-antd/divider';
 import {ConfirmComponent} from '../../../../../common/dialog/confirm/confirm.component';
 import {MainI18nService} from '../../../../../service/i18n.service';
 import {TranslatePipe} from '@ngx-translate/core';
+import {TokenManagerComponent} from './token/token.manager.component';
+import {TokenManagerData} from './token/TokenManagerData';
 
 @Component({
   selector: 'product-firmware',
@@ -151,6 +153,17 @@ export class ProductFirmwareComponent implements OnChanges {
   protected onCurrentFirmwareChanged($event: any) {
     this.currentFirmware.set($event);
     this.loadFirmwareInstances(this.product.id, $event);
+  }
+
+  protected onTokenManager() {
+    this.modal.create<TokenManagerComponent, TokenManagerData, void>({
+      nzTitle: this.i18n.translate.instant('Token管理'),
+      nzWidth: 880,
+      nzContent: TokenManagerComponent,
+      nzViewContainerRef: this.viewContainerRef,
+      nzData: new TokenManagerData(this.product.id, this.firmwares(), this.currentFirmware()),
+      nzFooter: null,
+    });
   }
 
   protected onUpload() {

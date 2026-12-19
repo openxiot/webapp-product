@@ -38,6 +38,8 @@ import {Organization, OrganizationMember} from '../typedef/define/developer/Orga
 import {OrganizationCodec, OrganizationMemberCodec} from '../typedef/codec/developer/OrganizationCodec';
 import {Statistic} from '../typedef/define/statistic/Statistic';
 import {StatisticCodec} from '../typedef/codec/statistic/StatisticCodec';
+import {FirmwareUploadToken} from '../typedef/define/product/FirmwareUploadToken';
+import {FirmwareUploadTokenCodec} from '../typedef/codec/product/FirmwareUploadTokenCodec';
 
 @Injectable({providedIn: 'root'})
 export class MainService {
@@ -888,6 +890,63 @@ export class MainService {
     return this.http
       .put<OxResponse>(`${this.server}/v1/product/firmware/instance/lifecycle/${lifecycle.toString()}`, body)
       .pipe(map(() => undefined));
+  }
+
+  /**------------------------------------------------------------------------------------------------
+   * 产品固件上传Token
+   *------------------------------------------------------------------------------------------------*/
+
+  /**
+   * 创建产品固件上传Token
+   */
+  createProductFirmwareUploadToken(productId: string, token: FirmwareUploadToken): Observable<FirmwareUploadToken> {
+    const body = {
+      productId: productId,
+      token: FirmwareUploadTokenCodec.encode(token),
+    };
+
+    return this.http
+      .post<OxResponse>(`${this.server}/v1/product/firmware/upload-token/one`, body)
+      .pipe(map(response => FirmwareUploadTokenCodec.decode(response.data)));
+  }
+
+  /**
+   * 删除产品固件上传Token
+   */
+  deleteProductFirmwareUploadToken(productId: string, id: string): Observable<void> {
+    const params = {
+      productId: productId,
+      id: id,
+    }
+    return this.http
+      .delete<OxResponse>(`${this.server}/v1/product/firmware/upload-token/one`, {params})
+      .pipe(map(() => undefined));
+  }
+
+  /**
+   * 修改产品固件上传Token（名称、过期时间）
+   */
+  updateProductFirmwareUploadToken(productId: string, token: FirmwareUploadToken): Observable<FirmwareUploadToken> {
+    const body = {
+      productId: productId,
+      token: FirmwareUploadTokenCodec.encode(token),
+    };
+
+    return this.http
+      .put<OxResponse>(`${this.server}/v1/product/firmware/upload-token/one`, body)
+      .pipe(map(response => FirmwareUploadTokenCodec.decode(response.data)));
+  }
+
+  /**
+   * 读取产品固件上传Token
+   */
+  getProductFirmwareUploadTokens(productId: string): Observable<FirmwareUploadToken[]> {
+    const params = {
+      productId: productId,
+    }
+    return this.http
+      .get<OxResponse>(`${this.server}/v1/product/firmware/upload-token/all`, {params})
+      .pipe(map(response => FirmwareUploadTokenCodec.decodeArray(response.data.tokens)));
   }
 
   /**------------------------------------------------------------------------------------------------

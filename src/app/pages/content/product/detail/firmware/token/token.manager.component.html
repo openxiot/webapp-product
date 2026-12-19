@@ -1,0 +1,70 @@
+<div style="width: 100%">
+  <div style="margin-bottom: 12px;">
+    <button nz-button nzType="primary" (click)="onCreate()">{{ '新建Token' | translate }}</button>
+  </div>
+
+  <nz-table
+    nzSize="small"
+    nzBordered
+    [nzData]="tokens()"
+    [nzLoading]="loading()"
+    [nzFrontPagination]="false"
+    [nzShowPagination]="false"
+  >
+    <thead>
+    <tr>
+      <th>{{ 'Token名称' | translate }}</th>
+      <th>{{ '固件组' | translate }}</th>
+      <th>Token</th>
+      <th>{{ '过期时间' | translate }}</th>
+      <th>{{ '创建人' | translate }}</th>
+      <th>{{ '创建时间' | translate }}</th>
+      <th>{{ '最近使用' | translate }}</th>
+      <th>{{ '操作' | translate }}</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (item of tokens(); track item.id) {
+        <tr>
+          <td>{{ item.name }}</td>
+          <td>{{ item.firmwareName }}</td>
+          <td>
+            <span class="token-text" [title]="item.token">{{ item.token }}</span>
+            <a (click)="copy(item.token)">{{ '复制' | translate }}</a>
+          </td>
+          <td>
+            @if (item.expireTime) {
+              {{ item.expireTime | date:'yyyy-MM-dd HH:mm:ss' }}
+            } @else {
+              <nz-tag nzColor="green">{{ '永不过期' | translate }}</nz-tag>
+            }
+          </td>
+          <td>{{ item.creator?.name }}</td>
+          <td>{{ item.createTime | date:'yyyy-MM-dd HH:mm:ss' }}</td>
+          <td>
+            @if (item.lastUsedTime) {
+              {{ item.lastUsedTime | date:'yyyy-MM-dd HH:mm:ss' }}
+            } @else {
+              -
+            }
+          </td>
+          <td>
+            <a (click)="onEdit(item)">{{ '编辑' | translate }}</a>
+            <nz-divider nzType="vertical"></nz-divider>
+            <a (click)="onDelete(item)">{{ '删除' | translate }}</a>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </nz-table>
+
+  <div class="usage">
+    <div class="usage-title">{{ '使用说明' | translate }}</div>
+    <pre class="usage-code">curl -fS -X POST "{{ apiBase }}/v1/product/firmware/upload-token/upload" \
+  -H "X-Upload-Token: &#60;Token&#62;" \
+  -F "file=@system_patch.bin" \
+  -F "versionName=1.0.3" \
+  -F "memo=GitHub Actions v1.0.3"</pre>
+    <div class="usage-tip">{{ '将Token配置到GitHub仓库secret（如FIRMWARE_UPLOAD_TOKEN），打tag构建时自动上传。' | translate }}</div>
+  </div>
+</div>

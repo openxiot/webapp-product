@@ -15,7 +15,8 @@
         @if (firmwares().length > 0) {
           <a (click)="onCreate()">{{ '创建' | translate }}</a>
 
-          <div style="margin-left: auto;">
+          <div style="margin-left: auto; display: flex; gap: 8px;">
+            <button nz-button (click)="onTokenManager()">{{ 'Token管理' | translate }}</button>
             <button nz-button nzType="primary" (click)="onUpload()">{{ '上传固件' | translate }}</button>
           </div>
         } @else {
