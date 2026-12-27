@@ -44,6 +44,13 @@
     </nz-form-item>
 
     <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '发布说明' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <textarea nz-input [placeholder]="'发布说明' | translate" rows="4" formControlName="releaseNote"></textarea>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
       <nz-form-label [nzSpan]="6">{{ '备注' | translate }}</nz-form-label>
       <nz-form-control [nzSpan]="16">
         <textarea nz-input [placeholder]="'备注' | translate" rows="4" formControlName="memo"></textarea>

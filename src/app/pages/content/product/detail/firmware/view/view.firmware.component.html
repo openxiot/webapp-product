@@ -1,0 +1,94 @@
+<div style="width: 100%">
+  <form nz-form [formGroup]="form">
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '固件名称' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <input nz-input formControlName="firmwareName" readonly/>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '版本名称' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <input nz-input formControlName="versionName" readonly/>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '版本编码' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <input nz-input formControlName="versionCode" readonly/>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '发布说明' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <textarea nz-input formControlName="releaseNote" rows="4" readonly></textarea>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '备注' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <textarea nz-input formControlName="memo" rows="3" readonly></textarea>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '固件大小' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <input nz-input formControlName="size" readonly/>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '固件地址' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <input nz-input formControlName="url" readonly/>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '固件MD5值' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <input nz-input formControlName="md5" readonly/>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '固件SHA256值' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <input nz-input formControlName="sha256" readonly/>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '最小可升级版本' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <input nz-input formControlName="minUpgradeVersionCode" readonly/>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '固件状态' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <input nz-input formControlName="lifecycle" readonly/>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '提交人' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <input nz-input formControlName="creator" readonly/>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item>
+      <nz-form-label [nzSpan]="6">{{ '时间' | translate }}</nz-form-label>
+      <nz-form-control [nzSpan]="16">
+        <input nz-input formControlName="createTime" readonly/>
+      </nz-form-control>
+    </nz-form-item>
+  </form>
+</div>

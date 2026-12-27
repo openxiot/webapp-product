@@ -50,6 +50,9 @@
             {{ '备注' | translate }}
           </th>
           <th>
+            {{ '发布说明' | translate }}
+          </th>
+          <th>
             {{ '固件大小' | translate }}
           </th>
           <th>
@@ -84,6 +87,7 @@
               <td>{{ item.version.name }}</td>
               <td>{{ item.version.code }}</td>
               <td>{{ item.simple?.memo }}</td>
+              <td>{{ releaseNoteOf(item) }}</td>
               <td>{{ item.simple?.size }}</td>
               <td><a [href]="item.simple?.url" target="_blank">{{ '下载' | translate }}</a></td>
               <td>{{ item.simple?.md5 }}</td>

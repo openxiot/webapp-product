@@ -38,6 +38,8 @@ import {MainI18nService} from '../../../../../service/i18n.service';
 import {TranslatePipe} from '@ngx-translate/core';
 import {TokenManagerComponent} from './token/token.manager.component';
 import {TokenManagerData} from './token/TokenManagerData';
+import {ViewFirmwareComponent} from './view/view.firmware.component';
+import {FirmwareView} from './view/FirmwareView';
 
 @Component({
   selector: 'product-firmware',
@@ -342,8 +344,24 @@ export class ProductFirmwareComponent implements OnChanges {
     return (instance.simple as (typeof instance.simple & { sha256?: string }) | null)?.sha256;
   }
 
-  protected onView(instance: ProductFirmwareInstance) {
+  protected releaseNoteOf(instance: ProductFirmwareInstance): string | undefined {
+    return (instance.simple as (typeof instance.simple & { releaseNote?: string }) | null)?.releaseNote;
+  }
 
+  protected onView(instance: ProductFirmwareInstance) {
+    this.modal.create<ViewFirmwareComponent, FirmwareView, void>({
+      nzTitle: this.i18n.translate.instant('固件详情'),
+      nzWidth: 720,
+      nzContent: ViewFirmwareComponent,
+      nzViewContainerRef: this.viewContainerRef,
+      nzData: new FirmwareView(this.currentFirmware(), instance),
+      nzFooter: [
+        {
+          label: this.i18n.translate.instant('关闭'),
+          onClick: component => component!.close()
+        }
+      ],
+    });
   }
 
   protected onPreview(instance: ProductFirmwareInstance) {

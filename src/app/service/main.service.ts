@@ -878,17 +878,28 @@ export class MainService {
 
   private encodeFirmwareInstance(instance: ProductFirmwareInstance): any {
     const encoded = ProductFirmwareInstanceCodec.encode(instance);
-    const sha256 = (instance.simple as (typeof instance.simple & { sha256?: string }) | null)?.sha256;
-    if (sha256 !== undefined && encoded.simple) {
-      encoded.simple.sha256 = sha256;
+    const simple = instance.simple as (typeof instance.simple & { sha256?: string; releaseNote?: string }) | null;
+    if (encoded.simple) {
+      if (simple?.sha256 !== undefined) {
+        encoded.simple.sha256 = simple.sha256;
+      }
+      if (simple?.releaseNote !== undefined) {
+        encoded.simple.releaseNote = simple.releaseNote;
+      }
     }
     return encoded;
   }
 
   private decodeFirmwareInstance(raw: any): ProductFirmwareInstance {
     const instance = ProductFirmwareInstanceCodec.decode(raw);
-    if (instance.simple && raw?.simple && raw.simple.sha256 !== undefined) {
-      (instance.simple as typeof instance.simple & { sha256?: string }).sha256 = raw.simple.sha256;
+    if (instance.simple && raw?.simple) {
+      const simple = instance.simple as typeof instance.simple & { sha256?: string; releaseNote?: string };
+      if (raw.simple.sha256 !== undefined) {
+        simple.sha256 = raw.simple.sha256;
+      }
+      if (raw.simple.releaseNote !== undefined) {
+        simple.releaseNote = raw.simple.releaseNote;
+      }
     }
     return instance;
   }
