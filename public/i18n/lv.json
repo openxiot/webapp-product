@@ -115,6 +115,7 @@
   "名字空间必须以小写字母开头，可包含小写字母、数字、中划线": "Vārdu telpai jāsākas ar burtu, var saturēt burtus, ciparus, defises",
   "固件": "Programmaparatūra",
   "固件MD5值": "Programmaparatūras MD5",
+  "固件SHA256值": "Firmware SHA256",
   "固件升级": "Programmaparatūras atjaunināšana",
   "固件名称": "Programmaparatūras nosaukums",
   "固件地址": "Programmaparatūras URL",

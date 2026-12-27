@@ -115,6 +115,7 @@
   "名字空间必须以小写字母开头，可包含小写字母、数字、中划线": "Nimeruum peab algama tähega, võib sisaldada tähti, numbreid, sidekriipse",
   "固件": "Püsivara",
   "固件MD5值": "Püsivara MD5",
+  "固件SHA256值": "Firmware SHA256",
   "固件升级": "Püsivara uuendus",
   "固件名称": "Püsivara nimi",
   "固件地址": "Püsivara URL",

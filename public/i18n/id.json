@@ -115,6 +115,7 @@
   "名字空间必须以小写字母开头，可包含小写字母、数字、中划线": "Namespace harus diawali dengan huruf, dapat berisi huruf, angka, tanda hubung",
   "固件": "Firmware",
   "固件MD5值": "MD5 Firmware",
+  "固件SHA256值": "Firmware SHA256",
   "固件升级": "Peningkatan Firmware",
   "固件名称": "Nama Firmware",
   "固件地址": "URL Firmware",

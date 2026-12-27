@@ -115,6 +115,7 @@
   "名字空间必须以小写字母开头，可包含小写字母、数字、中划线": "Ad alanı harfle başlamalı, harf, rakam ve tire içerebilir",
   "固件": "Donanım Yazılımı",
   "固件MD5值": "Donanım Yazılımı MD5",
+  "固件SHA256值": "Firmware SHA256",
   "固件升级": "Donanım Yazılımı Yükseltme",
   "固件名称": "Donanım Yazılımı Adı",
   "固件地址": "Donanım Yazılımı URL",

@@ -115,6 +115,7 @@
   "名字空间必须以小写字母开头，可包含小写字母、数字、中划线": "Namespace begint met een letter",
   "固件": "Firmware",
   "固件MD5值": "Firmware MD5",
+  "固件SHA256值": "Firmware SHA256",
   "固件升级": "Firmware-upgrade",
   "固件名称": "Firmwarenaam",
   "固件地址": "Firmware-URL",

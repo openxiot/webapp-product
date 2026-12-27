@@ -115,6 +115,7 @@
   "名字空间必须以小写字母开头，可包含小写字母、数字、中划线": "Navnerom må starte med en bokstav, kan inneholde bokstaver, tall, bindestreker",
   "固件": "Fastvare",
   "固件MD5值": "Fastvare-MD5",
+  "固件SHA256值": "Firmware SHA256",
   "固件升级": "Fastvareoppgradering",
   "固件名称": "Fastvarenavn",
   "固件地址": "Fastvare-URL",

@@ -115,6 +115,7 @@
   "名字空间必须以小写字母开头，可包含小写字母、数字、中划线": "Cihê navan divê bi tîpekê dest pê bike, dikare tîp, hejmar û bênivîskan di nav xwe de bigire",
   "固件": "Firmware",
   "固件MD5值": "MD5 Firmware",
+  "固件SHA256值": "Firmware SHA256",
   "固件升级": "Bilindkirina Firmware",
   "固件名称": "Navê Firmware",
   "固件地址": "Adresa Firmware",

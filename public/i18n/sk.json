@@ -115,6 +115,7 @@
   "名字空间必须以小写字母开头，可包含小写字母、数字、中划线": "Priestor názvov musí začínať písmenom, môže obsahovať písmená, číslice, spojovníky",
   "固件": "Firmvér",
   "固件MD5值": "MD5 firmvéru",
+  "固件SHA256值": "Firmware SHA256",
   "固件升级": "Upgrade firmvéru",
   "固件名称": "Názov firmvéru",
   "固件地址": "URL firmvéru",

@@ -338,6 +338,10 @@ export class ProductFirmwareComponent implements OnChanges {
       });
   }
 
+  protected sha256Of(instance: ProductFirmwareInstance): string | undefined {
+    return (instance.simple as (typeof instance.simple & { sha256?: string }) | null)?.sha256;
+  }
+
   protected onView(instance: ProductFirmwareInstance) {
 
   }

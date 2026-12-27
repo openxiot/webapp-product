@@ -45,6 +45,7 @@ export class UploadFirmwareComponent {
     versionName: FormControl<string>,
     url: FormControl<FirmwareUrl>,
     md5: FormControl<string>,
+    sha256: FormControl<string>,
     memo: FormControl<string>,
     minUpgradeVersionCode: FormControl<number>
   }>;
@@ -57,6 +58,7 @@ export class UploadFirmwareComponent {
       versionName: this.fb.control('', [Validators.required]),
       url: this.fb.control(new FirmwareUrl(), [Validators.required]),
       md5: this.fb.control('', [Validators.required]),
+      sha256: this.fb.control('', [Validators.required]),
       memo: this.fb.control('', [Validators.required]),
       minUpgradeVersionCode: this.fb.control(0),
     });
@@ -77,6 +79,7 @@ export class UploadFirmwareComponent {
       this.form.controls.url.value.fileSize,
       this.form.controls.md5.value,
     );
+    (simple as FirmwareSample & { sha256?: string }).sha256 = this.form.controls.sha256.value;
     let instance = new ProductFirmwareInstance(lifecycle, version, minUpgradeVersionCode, type, simple);
     this.#modal.destroy(instance);
   }

@@ -115,6 +115,7 @@
   "名字空间必须以小写字母开头，可包含小写字母、数字、中划线": "L'espai de noms ha de començar amb lletra",
   "固件": "Firmware",
   "固件MD5值": "MD5 del firmware",
+  "固件SHA256值": "Firmware SHA256",
   "固件升级": "Actualització de firmware",
   "固件名称": "Nom del firmware",
   "固件地址": "URL del firmware",

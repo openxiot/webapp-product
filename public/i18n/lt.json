@@ -115,6 +115,7 @@
   "名字空间必须以小写字母开头，可包含小写字母、数字、中划线": "Vardų sritis turi prasidėti raide, gali turėti raides, skaičius, brūkšnelius",
   "固件": "Programinė įranga",
   "固件MD5值": "Programinės įrangos MD5",
+  "固件SHA256值": "Firmware SHA256",
   "固件升级": "Programinės įrangos atnaujinimas",
   "固件名称": "Programinės įrangos pavadinimas",
   "固件地址": "Programinės įrangos URL",

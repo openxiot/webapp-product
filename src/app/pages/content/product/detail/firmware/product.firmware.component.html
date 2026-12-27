@@ -59,6 +59,9 @@
             {{ '固件MD5值' | translate }}
           </th>
           <th>
+            {{ '固件SHA256值' | translate }}
+          </th>
+          <th>
             {{ '最小可升级版本' | translate }}
           </th>
           <th>
@@ -84,6 +87,7 @@
               <td>{{ item.simple?.size }}</td>
               <td><a [href]="item.simple?.url" target="_blank">{{ '下载' | translate }}</a></td>
               <td>{{ item.simple?.md5 }}</td>
+              <td>{{ sha256Of(item) }}</td>
               <td>{{ item.minUpgradeVersionCode }}</td>
               <td>
                 @switch (item.lifecycle) {

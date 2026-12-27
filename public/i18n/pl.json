@@ -115,6 +115,7 @@
   "名字空间必须以小写字母开头，可包含小写字母、数字、中划线": "Przestrzeń nazw musi zaczynać się od litery, może zawierać litery, cyfry, myślniki",
   "固件": "Firmware",
   "固件MD5值": "MD5 firmware'u",
+  "固件SHA256值": "Firmware SHA256",
   "固件升级": "Aktualizacja firmware'u",
   "固件名称": "Nazwa firmware'u",
   "固件地址": "URL firmware'u",

@@ -115,6 +115,7 @@
   "名字空间必须以小写字母开头，可包含小写字母、数字、中划线": "Nafnrými verður að byrja á bókstaf, getur innihaldið bókstafi, tölustafi, bandstrik",
   "固件": "Fastbúnaður",
   "固件MD5值": "Fastbúnaðar MD5",
+  "固件SHA256值": "Firmware SHA256",
   "固件升级": "Fastbúnaðaruppfærsla",
   "固件名称": "Fastbúnaðarheiti",
   "固件地址": "Fastbúnaðar-URL",

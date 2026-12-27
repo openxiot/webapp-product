@@ -826,12 +826,12 @@ export class MainService {
     const body = {
       productId: productId,
       name: firmwareName,
-      instance: ProductFirmwareInstanceCodec.encode(instance)
+      instance: this.encodeFirmwareInstance(instance)
     };
 
     return this.http
       .post<OxResponse>(`${this.server}/v1/product/firmware/version/one`, body)
-      .pipe(map(response => ProductFirmwareInstanceCodec.decode(response.data)));
+      .pipe(map(response => this.decodeFirmwareInstance(response.data)));
   }
 
   /**
@@ -855,7 +855,7 @@ export class MainService {
     const body = {
       productId: productId,
       name: firmwareName,
-      instance: ProductFirmwareInstanceCodec.encode(instance)
+      instance: this.encodeFirmwareInstance(instance)
     };
 
     return this.http
@@ -873,7 +873,24 @@ export class MainService {
     }
     return this.http
       .get<OxResponse>(`${this.server}/v1/product/firmware/version/all`, {params})
-      .pipe(map(response => ProductFirmwareInstanceCodec.decodeArray(response.data[firmwareName])));
+      .pipe(map(response => (response.data[firmwareName] || []).map((item: any) => this.decodeFirmwareInstance(item))));
+  }
+
+  private encodeFirmwareInstance(instance: ProductFirmwareInstance): any {
+    const encoded = ProductFirmwareInstanceCodec.encode(instance);
+    const sha256 = (instance.simple as (typeof instance.simple & { sha256?: string }) | null)?.sha256;
+    if (sha256 !== undefined && encoded.simple) {
+      encoded.simple.sha256 = sha256;
+    }
+    return encoded;
+  }
+
+  private decodeFirmwareInstance(raw: any): ProductFirmwareInstance {
+    const instance = ProductFirmwareInstanceCodec.decode(raw);
+    if (instance.simple && raw?.simple && raw.simple.sha256 !== undefined) {
+      (instance.simple as typeof instance.simple & { sha256?: string }).sha256 = raw.simple.sha256;
+    }
+    return instance;
   }
 
   /**
