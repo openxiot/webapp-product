@@ -772,7 +772,7 @@ export class MainService {
     };
 
     return this.http
-      .post<OxResponse>(`${this.server}/v1/product/firmware/one`, body)
+      .post<OxResponse>(`${this.server}/v1/product/firmware/group/one`, body)
       .pipe(map(() => undefined));
   }
 
@@ -785,7 +785,7 @@ export class MainService {
       name: firmwareName
     }
     return this.http
-      .delete<OxResponse>(`${this.server}/v1/product/firmware/one/`, {params})
+      .delete<OxResponse>(`${this.server}/v1/product/firmware/group/one`, {params})
       .pipe(map(() => undefined));
   }
 
@@ -799,7 +799,7 @@ export class MainService {
     };
 
     return this.http
-      .put<OxResponse>(`${this.server}/v1/product/firmware/one`, body)
+      .put<OxResponse>(`${this.server}/v1/product/firmware/group/one`, body)
       .pipe(map(() => undefined));
   }
 
@@ -811,7 +811,7 @@ export class MainService {
       productId: productId,
     }
     return this.http
-      .get<OxResponse>(`${this.server}/v1/product/firmware/all`, {params})
+      .get<OxResponse>(`${this.server}/v1/product/firmware/group/all`, {params})
       .pipe(map(response => ProductFirmwareCodec.decodeArray(response.data.firmwares)));
   }
 
@@ -830,7 +830,7 @@ export class MainService {
     };
 
     return this.http
-      .post<OxResponse>(`${this.server}/v1/product/firmware/instance/one`, body)
+      .post<OxResponse>(`${this.server}/v1/product/firmware/version/one`, body)
       .pipe(map(response => ProductFirmwareInstanceCodec.decode(response.data)));
   }
 
@@ -844,7 +844,7 @@ export class MainService {
       versionCode: versionCode
     }
     return this.http
-      .delete<OxResponse>(`${this.server}/v1/product/firmware/instance/one`, {params})
+      .delete<OxResponse>(`${this.server}/v1/product/firmware/version/one`, {params})
       .pipe(map(() => undefined));
   }
 
@@ -859,7 +859,7 @@ export class MainService {
     };
 
     return this.http
-      .put<OxResponse>(`${this.server}/v1/product/firmware/instance/one`, body)
+      .put<OxResponse>(`${this.server}/v1/product/firmware/version/one`, body)
       .pipe(map(() => undefined));
   }
 
@@ -872,7 +872,7 @@ export class MainService {
       name: firmwareName,
     }
     return this.http
-      .get<OxResponse>(`${this.server}/v1/product/firmware/instance/all`, {params})
+      .get<OxResponse>(`${this.server}/v1/product/firmware/version/all`, {params})
       .pipe(map(response => ProductFirmwareInstanceCodec.decodeArray(response.data[firmwareName])));
   }
 
@@ -888,7 +888,7 @@ export class MainService {
       }
     }
     return this.http
-      .put<OxResponse>(`${this.server}/v1/product/firmware/instance/lifecycle/${lifecycle.toString()}`, body)
+      .put<OxResponse>(`${this.server}/v1/product/firmware/version/lifecycle/${lifecycle.toString()}`, body)
       .pipe(map(() => undefined));
   }
 
