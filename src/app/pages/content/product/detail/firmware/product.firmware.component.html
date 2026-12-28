@@ -124,6 +124,11 @@
                     <nz-divider nzType="vertical"></nz-divider>
                     <a (click)="cancelPreview(item)">{{ '取消上线' | translate }}</a>
                   }
+                  @case (LifeCycle.RELEASED) {
+                    <a (click)="onView(item)">{{ '查看' | translate }}</a>
+                    <nz-divider nzType="vertical"></nz-divider>
+                    <a (click)="onDevelopment(item)">{{ '下线' | translate }}</a>
+                  }
                 }
               </td>
             </tr>
