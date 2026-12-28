@@ -380,6 +380,22 @@ export class ProductFirmwareComponent implements OnChanges {
       });
   }
 
+  protected onRelease(instance: ProductFirmwareInstance) {
+    this.loadingFirmwareInstances.set(true);
+    this.service.setProductFirmwareInstanceLifecycle(this.product.id, this.currentFirmware(), instance.version.code, LifeCycle.RELEASED)
+      .subscribe({
+        next: () => {
+          console.log('setProductFirmwareInstanceLifecycle ok');
+          this.loadingFirmwareInstances.set(false);
+          this.loadFirmwareInstances(this.product.id, this.currentFirmware());
+        },
+        error: error => {
+          this.msg.warning(error);
+          this.loadingFirmwareInstances.set(false);
+        }
+      });
+  }
+
   protected cancelPreview(instance: ProductFirmwareInstance) {
     this.loadingFirmwareInstances.set(true);
     this.service.setProductFirmwareInstanceLifecycle(this.product.id, this.currentFirmware(), instance.version.code, LifeCycle.DEVELOPMENT)

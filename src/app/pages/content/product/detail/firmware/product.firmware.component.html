@@ -120,6 +120,8 @@
                   @case (LifeCycle.PREVIEW) {
                     <a (click)="onView(item)">{{ '查看' | translate }}</a>
                     <nz-divider nzType="vertical"></nz-divider>
+                    <a (click)="onRelease(item)">{{ '上线' | translate }}</a>
+                    <nz-divider nzType="vertical"></nz-divider>
                     <a (click)="cancelPreview(item)">{{ '取消上线' | translate }}</a>
                   }
                 }
